@@ -14,6 +14,7 @@ clone: clone_blender clone_medusa clone_freecad clone_gtest clone_nng clone_nloh
 	git clone --recursive git@github.com:libarchive/libarchive.git temp/libarchive
 	git clone --recursive git@github.com:capnproto/capnproto.git temp/capnproto
 	git clone --recursive git@github.com:ogdf/ogdf.git temp/ogdf
+	git clone --recursive git@github.com:qt/qtbase.git temp/qtbase
 
 clone_blender:
 	git clone --recursive https://projects.blender.org/blender/blender.git temp/blender
@@ -215,6 +216,11 @@ configure_ogdf:
 	cmake_graph setup -B temp/ogdf/build
 	cmake -S temp/ogdf -B temp/ogdf/build
 
+configure_qt:
+	mkdir -p temp/qtbase/build/
+	cmake_graph setup -B temp/qtbase/build
+	cmake -S temp/qtbase -B temp/qtbase/build -G Ninja
+
 configure: configure_blender configure_mfem configure_yarr configure_medusa configure_freecad configure_gtest
 	# write the CMake File API queries first
 	mkdir -p temp/abseil-cpp/build/
@@ -295,6 +301,8 @@ plots: plot_cmake plot_nlohman_json
 	mv targetgraph-.svg targetgraph-_capnproto.svg
 	cmake_graph graph -B temp/ogdf/build
 	mv targetgraph-Release.svg targetgraph-Release_ogdf.svg
+	cmake_graph graph -B temp/qtbase/build
+	mv targetgraph-Release.svg targetgraph-Release_qtbase.svg
 
 copy:
 	#cp targetgraph-Release.svg examples/targetgraph-Release_cmake_template.svg
